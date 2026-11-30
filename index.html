@@ -631,7 +631,7 @@ button,
   right: clamp(12px, 5vw, 100px);
   bottom: clamp(14px, 6.5vh, 86px);
   width: auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 1.5vw, 24px);
   align-items: stretch;
 }
@@ -767,7 +767,69 @@ button,
   .matlab-nav button { min-height: 40px; padding: 7px 12px; }
 }
 
+/* IMTIHON bo'limi */
+.exam-page{display:none;position:fixed;inset:0;z-index:7;overflow-y:auto;padding:28px 4vw 120px;color:#fff;text-align:center;background:#060a16;isolation:isolate}
+.exam-page.active{display:flex;flex-direction:column;align-items:center}
+.exam-page::before,.exam-page::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;animation:examFloat 14s ease-in-out infinite alternate}
+.exam-page::before{width:55vmax;height:55vmax;left:-15vmax;top:-18vmax;background:radial-gradient(circle,#0ea5e9,transparent 65%)}
+.exam-page::after{width:50vmax;height:50vmax;right:-14vmax;bottom:-18vmax;background:radial-gradient(circle,#10b981,transparent 65%);animation-delay:-6s}
+.exam-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 40%,rgba(99,102,241,.22),transparent 55%),linear-gradient(rgba(148,190,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(148,190,255,.05) 1px,transparent 1px) 0 0/48px 48px}
+@keyframes examFloat{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+.exam-title{margin:10px 0 0;font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:2px;text-shadow:0 0 30px rgba(56,189,248,.45)}
+.exam-view{display:none;width:100%;flex:1;align-items:center;justify-content:center;flex-direction:column}
+.exam-view.active{display:flex}
+.exam-choice{display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;justify-content:center;margin:40px 0}
+.exam-card{width:min(300px,86vw);padding:30px 22px;border:1px solid rgba(125,190,255,.3);border-radius:18px;background:linear-gradient(160deg,rgba(23,40,72,.72),rgba(10,20,40,.78));backdrop-filter:blur(10px);color:#fff;cursor:pointer;font-family:"Segoe UI",Arial,sans-serif;transition:transform .2s,border-color .2s,box-shadow .2s}
+.exam-card:hover{transform:translateY(-5px);border-color:#38bdf8;box-shadow:0 16px 44px rgba(56,189,248,.3)}
+.exam-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.exam-card .ico{display:block;font-size:52px;margin-bottom:12px}
+.exam-card b{display:block;font-size:19px;letter-spacing:1px;margin-bottom:8px}
+.exam-card small{color:#a9c7ee;font-size:14px}
+.exam-form{width:min(420px,100%);margin:24px 0 90px;padding:28px 26px;text-align:left;border:1px solid rgba(125,190,255,.3);border-radius:20px;background:linear-gradient(160deg,rgba(23,40,72,.78),rgba(10,20,40,.85));backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.exam-form h2{margin:0 0 18px;text-align:center;font-size:22px;letter-spacing:1px}
+.exam-form label{display:block;margin:12px 0 6px;font-size:13px;color:#a9c7ee;font-weight:600}
+.exam-form input{width:100%;padding:12px 14px;border:1px solid #2c4a73;border-radius:10px;background:rgba(6,12,26,.8);color:#fff;font:15px "Segoe UI",Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.exam-form input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+.exam-submit{width:100%;margin-top:22px;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#00c6a2,#0284c7);color:#fff;font:800 15px "Segoe UI",Arial,sans-serif;letter-spacing:1px;cursor:pointer;transition:transform .2s,filter .2s}
+.exam-submit:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.exam-error{min-height:18px;margin-top:10px;color:#fca5a5;font-size:13px;text-align:center}
+.exam-user{width:min(420px,100%);margin:24px 0 90px;padding:34px 26px;border:1px solid rgba(125,190,255,.3);border-radius:20px;background:linear-gradient(160deg,rgba(23,40,72,.78),rgba(10,20,40,.85));backdrop-filter:blur(12px)}
+.exam-user h2{margin:0 0 10px}.exam-user p{color:#a9c7ee;margin:0 0 18px}
+.exam-admin{width:min(980px,100%);margin:24px 0 90px;text-align:left}
+.exam-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.exam-admin-head h2{margin:0;font-size:22px;letter-spacing:1px}
+.exam-tablewrap{overflow-x:auto;border:1px solid rgba(125,190,255,.3);border-radius:16px;background:rgba(10,20,40,.8);backdrop-filter:blur(10px)}
+.exam-table{width:100%;border-collapse:collapse;font-size:14px}
+.exam-table th,.exam-table td{padding:11px 14px;border-bottom:1px solid rgba(125,190,255,.15);white-space:nowrap}
+.exam-table th{color:#a9c7ee;font-size:12px;letter-spacing:1px;text-align:left}
+.exam-table .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#1e3a5f}
+.exam-table .badge.admin{background:#7c3aed}.exam-table .badge.off{background:#7f1d1d}.exam-table .badge.on{background:#065f46}
+.exam-mini{margin-right:6px;padding:6px 10px;border:1px solid #2c4a73;border-radius:8px;background:#11203c;color:#fff;font:600 12px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.exam-mini:hover{background:#1e3a69}.exam-mini:disabled{opacity:.4;cursor:not-allowed}
+.exam-logout{padding:9px 16px;border:1px solid #7f1d1d;border-radius:10px;background:#3b1219;color:#fff;font:700 13px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.exam-form textarea,.exam-form select{width:100%;padding:12px 14px;border:1px solid #2c4a73;border-radius:10px;background:rgba(6,12,26,.8);color:#fff;font:15px "Segoe UI",Arial,sans-serif;outline:none}
+.exam-form textarea{min-height:70px;resize:vertical}
+.ex-wide{width:100%;margin:0 0 16px;padding:18px}
+.ex-grid3{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+.ex-grid3 label{margin-top:0}.ex-grid3 .exam-submit{margin:0;width:auto;padding:12px 20px}
+.ex-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ex-tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ex-tab{padding:9px 18px;border:1px solid #2c4a73;border-radius:10px;background:#11203c;color:#fff;font:700 13px "Segoe UI",Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.ex-tab.on{background:linear-gradient(135deg,#00c6a2,#0284c7);border-color:transparent}
+.ex-q{margin:0 0 14px;padding:16px;border:1px solid rgba(125,190,255,.25);border-radius:14px;background:rgba(10,20,40,.8)}
+.ex-q p{margin:0 0 8px;font-size:16px}
+.ex-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid #2c4a73;border-radius:10px;cursor:pointer;font-size:15px}
+.ex-opt:hover{background:#11203c}.ex-opt.ok{border-color:#10b981;background:rgba(16,185,129,.15)}
+.ex-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;margin-bottom:14px;border:1px solid rgba(125,190,255,.3);border-radius:14px;background:rgba(8,16,34,.95)}
+.ex-timer{font:800 22px Consolas,monospace;color:#7dd3fc}.ex-timer.low{color:#fca5a5}
+.ex-score{font-size:54px;font-weight:800;margin:10px 0}
+.ex-muted{color:#a9c7ee;font-size:13px}
+@media(max-width:700px){.ex-grid3,.ex-grid2{grid-template-columns:1fr}}
+.exam-back{position:fixed;z-index:9;left:50%;bottom:clamp(14px,5vh,40px);transform:translateX(-50%);width:min(250px,80vw);min-height:50px;border:1px solid rgba(125,190,255,.35);border-radius:10px;background:rgba(17,32,60,.9);color:#fff;font:800 15px "Segoe UI",Arial,sans-serif;letter-spacing:1px;cursor:pointer;transition:background .2s}
+.exam-back:hover{background:rgba(30,58,105,.95)}
 </style>
+<link rel="preconnect" href="https://kxqmeykqqzitrrdzoptc.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body>
   <main class="stage" aria-label="QUANTYX AI Platform bosh sahifasi">
@@ -776,6 +838,7 @@ button,
       <div class="right-actions">
         <button class="nav-button" type="button" data-section="Ma’ruzalar">MA'RUZALAR</button>
         <button class="nav-button" type="button" data-section="Amaliy mashg‘ulot">AMALIY MASHG'ULOT</button>
+        <button class="nav-button" type="button" data-section="Imtihon">IMTIHON</button>
       </div>
     </nav>
   </main>
@@ -824,6 +887,39 @@ Axatqulov Anvar Almasovich</p>
       <iframe class="pdf-frame" id="pdfFrame" title="Ma’ruza PDF materiali" allow="autoplay"></iframe>
     </div>
   </div>
+
+  <section class="exam-page" id="examPage" aria-label="Test topshiriqlari">
+    <div class="exam-bg"></div>
+    <h1 class="exam-title">TEST TOPSHIRIQLARI</h1>
+    <div class="exam-view active" id="examChoice">
+      <div class="exam-choice">
+        <button class="exam-card" type="button" id="examGoReg"><span class="ico">📝</span><b>RO‘YXATDAN O‘TISH</b><small>Yangi login va parol yaratish</small></button>
+        <button class="exam-card" type="button" id="examGoLogin"><span class="ico">🔑</span><b>TESTGA KIRISH</b><small>Login va parol bilan kirish</small></button>
+      </div>
+    </div>
+    <div class="exam-view" id="examReg">
+      <form class="exam-form" id="examRegForm" autocomplete="off">
+        <h2>RO‘YXATDAN O‘TISH</h2>
+        <label for="regName">Ism va familiya</label><input id="regName" required>
+        <label for="regLogin">Login</label><input id="regLogin" required minlength="3">
+        <label for="regPass">Parol</label><input id="regPass" type="password" required minlength="4">
+        <label for="regPass2">Parolni takrorlang</label><input id="regPass2" type="password" required>
+        <div class="exam-error" id="regErr"></div>
+        <button class="exam-submit" type="submit">RO‘YXATDAN O‘TISH</button>
+      </form>
+    </div>
+    <div class="exam-view" id="examLogin">
+      <form class="exam-form" id="examLoginForm" autocomplete="off">
+        <h2>TESTGA KIRISH</h2>
+        <label for="logLogin">Login</label><input id="logLogin" required>
+        <label for="logPass">Parol</label><input id="logPass" type="password" required>
+        <div class="exam-error" id="logErr"></div>
+        <button class="exam-submit" type="submit">KIRISH</button>
+      </form>
+    </div>
+    <div class="exam-view" id="examApp" style="justify-content:flex-start"><div id="examAppBody" class="exam-admin"></div></div>
+    <button class="exam-back" id="examBack" type="button">ORQAGA</button>
+  </section>
 
   <section class="modules-page" id="modulesPage" aria-label="Amaliy mashg‘ulot modullari">
     <h1 class="modules-title">QUANTYX AI</h1>
@@ -1293,6 +1389,7 @@ Topshiriqni kiriting yoki yuqoridagi namunaviy masalalardan birini tanlang. AI m
   </section>
 
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
   const notice = document.getElementById("notice");
   const authorsPage = document.getElementById("authorsPage");
@@ -1427,6 +1524,10 @@ Topshiriqni kiriting yoki yuqoridagi namunaviy masalalardan birini tanlang. AI m
         modulesPage.classList.add("active");
         stage.style.visibility = "hidden";
         actions.style.visibility = "hidden";
+      } else if (button.dataset.section === "Imtihon") {
+        document.getElementById("examPage").classList.add("active");
+        stage.style.visibility = "hidden";
+        actions.style.visibility = "hidden";
       } else {
         showNotice(button.dataset.section + " bo‘limi uchun tegishli Python faylini yuboring.");
       }
@@ -1437,6 +1538,9 @@ Topshiriqni kiriting yoki yuqoridagi namunaviy masalalardan birini tanlang. AI m
     authorsPage.classList.remove("active");
     lecturesPage.classList.remove("active");
     modulesPage.classList.remove("active");
+    document.getElementById("examPage").classList.remove("active");
+    ["examReg","examLogin","examApp"].forEach((i)=>document.getElementById(i).classList.remove("active"));
+    document.getElementById("examChoice").classList.add("active");
     matlabPage.classList.remove("active");
     mathcadPage.classList.remove("active");
     maplePage.classList.remove("active");
@@ -1457,6 +1561,345 @@ Topshiriqni kiriting yoki yuqoridagi namunaviy masalalardan birini tanlang. AI m
   }
 
   document.getElementById("backHome").addEventListener("click", returnToHome);
+  (function () {
+    /* ====== SUPABASE SOZLAMALARI: o'z loyihangiz ma'lumotlarini kiriting ====== */
+    const SUPABASE_URL = "https://kxqmeykqqzitrrdzoptc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_nnLMxLQ5lpQcHUKVNOIj1g__iXFh8Tz";
+    const LOGIN_DOMAIN = "quantyx.uz"; // login -> login@quantyx.uz (Supabase Auth email talab qiladi)
+    /* ======================================================================== */
+    const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR-ANON");
+    // Tarmoq uzilsa xavfsiz so'rovlarni (o'qish va kirish) bir marta qayta yuboradi
+    const retryFetch = (u, o) => fetch(u, o).catch((err) => {
+      const m = ((o && o.method) || "GET").toUpperCase(), url = String(u);
+      if (m === "GET" || m === "HEAD" || url.includes("/auth/v1/token")) return new Promise((r) => setTimeout(r, 400)).then(() => fetch(u, o));
+      throw err;
+    });
+    const sb = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: retryFetch } }) : null;
+    const $ = (id) => document.getElementById(id);
+    const views = { choice: "examChoice", reg: "examReg", login: "examLogin", app: "examApp" };
+    const setView = (v) => Object.keys(views).forEach((k) => $(views[k]).classList.toggle("active", k === v));
+    const normLogin = (v) => v.trim().toLowerCase();
+    const validLogin = (v) => /^[a-z0-9._-]{3,30}$/.test(v);
+    const toEmail = (login) => login + "@" + LOGIN_DOMAIN;
+    const NOCONF = "Supabase sozlanmagan. index.html ichida SUPABASE_URL va SUPABASE_ANON_KEY ni kiriting.";
+    const MODS = ["MATLAB", "MATHCAD", "MAPLE"];
+    const ICON = { MATLAB: "📐", MATHCAD: "🧮", MAPLE: "🔣" };
+    let me = null, backFn = null, timerId = null, curMod = null, submitting = false;
+    const body = $("examAppBody");
+
+    const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const msg = (e) => {
+      const m = (e && e.message) || "Noma’lum xato";
+      if (/already registered|already been registered/i.test(m)) return "Bu login band. Boshqa login tanlang.";
+      if (/failed to fetch|networkerror|load failed/i.test(m)) return "Server bilan aloqa yo‘q. Internetni tekshiring, sahifani yangilang yoki VPN/boshqa tarmoqda urinib ko‘ring.";
+      if (/invalid login/i.test(m)) return "Login yoki parol noto‘g‘ri.";
+      if (/rate limit/i.test(m)) return "Juda ko‘p urinish. Birozdan so‘ng qayta urinib ko‘ring.";
+      if (/password/i.test(m)) return "Parol kamida 6 belgidan iborat bo‘lishi kerak.";
+      return m;
+    };
+    const fmtDate = (d) => d ? new Date(d).toLocaleString("uz-UZ", { dateStyle: "short", timeStyle: "short" }) : "—";
+    const fmtDur = (sec) => sec == null ? "—" : Math.floor(sec / 60) + " daq " + String(sec % 60).padStart(2, "0") + " son";
+
+    function screen(html, back) {
+      clearInterval(timerId); timerId = null;
+      body.innerHTML = html; backFn = back || null; setView("app");
+      $("examApp").parentElement.scrollTop = 0;
+    }
+    const head = (title, right) => `<div class="exam-admin-head"><h2>${title}</h2><div>${right || ""}</div></div>`;
+    const logoutBtn = '<button class="exam-logout" data-a="logout" type="button">CHIQISH</button>';
+    const modCards = (act) => `<div class="exam-choice">${MODS.map((m) => `<button class="exam-card" type="button" data-a="${act}" data-m="${m}"><span class="ico">${ICON[m]}</span><b>${m}</b></button>`).join("")}</div>`;
+    const errBox = '<div class="exam-error" id="appErr"></div>';
+
+    async function loadProfile(userId) {
+      if (!userId) {
+        const { data: { session } } = await sb.auth.getSession(); // mahalliy, tarmoqsiz
+        if (!session) return null;
+        userId = session.user.id;
+      }
+      const { data, error } = await sb.from("profiles").select("*").eq("id", userId).single();
+      if (error) throw error;
+      return data;
+    }
+    async function enter(profile) {
+      if (!profile.is_active) { await sb.auth.signOut(); throw new Error("Hisobingiz bloklangan. Administrator bilan bog‘laning."); }
+      me = profile; hub();
+    }
+    async function logout() { if (sb) await sb.auth.signOut(); me = null; clearInterval(timerId); setView("choice"); }
+    function hub() {
+      if (me.role === "admin") {
+        screen(head("ADMIN PANEL", '<button class="exam-mini" data-a="users" type="button">FOYDALANUVCHILAR</button>' + logoutBtn) +
+          '<p class="ex-muted" style="text-align:center">Modulni tanlang: test yaratish, savollar va natijalarni ko‘rish</p>' + modCards("amod"), () => setView("choice"));
+      } else {
+        screen(head("Xush kelibsiz, " + esc(me.full_name || me.login) + "!", logoutBtn) +
+          '<p class="ex-muted" style="text-align:center">Test topshirish uchun modulni tanlang</p>' + modCards("umod"), () => setView("choice"));
+      }
+    }
+
+    /* ---------- ADMIN: foydalanuvchilar ---------- */
+    async function usersScreen() {
+      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      const rows = data.map((u) => {
+        const self = u.id === me.id;
+        return `<tr><td>${esc(u.full_name)}</td><td>${esc(u.login)}</td>
+          <td><span class="badge ${u.role === "admin" ? "admin" : ""}">${u.role === "admin" ? "ADMIN" : "FOYDALANUVCHI"}</span></td>
+          <td><span class="badge ${u.is_active ? "on" : "off"}">${u.is_active ? "FAOL" : "BLOKLANGAN"}</span></td>
+          <td>${fmtDate(u.created_at)}</td>
+          <td><button class="exam-mini" data-a="uactive" data-id="${u.id}" data-val="${!u.is_active}" ${self ? "disabled" : ""}>${u.is_active ? "Bloklash" : "Faollashtirish"}</button>
+          <button class="exam-mini" data-a="urole" data-id="${u.id}" data-val="${u.role === "admin" ? "user" : "admin"}" ${self ? "disabled" : ""}>${u.role === "admin" ? "Adminlikni olish" : "Admin qilish"}</button></td></tr>`;
+      }).join("");
+      screen(head("FOYDALANUVCHILAR", logoutBtn) + `<div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>ISM</th><th>LOGIN</th><th>ROL</th><th>HOLAT</th><th>SANA</th><th>AMALLAR</th></tr></thead><tbody>${rows}</tbody></table></div>` + errBox, hub);
+    }
+
+    /* ---------- ADMIN: modul (testlar / natijalar) ---------- */
+    async function adminModule(m, tab) {
+      curMod = m; tab = tab || "tests";
+      const tabs = `<div class="ex-tabs"><button class="ex-tab ${tab === "tests" ? "on" : ""}" data-a="atab" data-m="${m}" data-tab="tests">TESTLAR</button><button class="ex-tab ${tab === "results" ? "on" : ""}" data-a="atab" data-m="${m}" data-tab="results">NATIJALAR</button></div>`;
+      if (tab === "tests") {
+        const { data, error } = await sb.from("tests").select("*, questions(count)").eq("module", m).order("created_at", { ascending: false });
+        if (error) throw error;
+        const rows = data.map((t) => {
+          const pool = t.questions && t.questions[0] ? t.questions[0].count : 0;
+          const low = pool < t.question_count;
+          return `<tr><td>${esc(t.title)}</td><td>${pool} ${low ? '<span class="badge off">yetarli emas</span>' : ""}</td><td>${t.question_count}</td><td>${t.time_limit_min} daq</td>
+            <td><span class="badge ${t.is_active ? "on" : "off"}">${t.is_active ? "FAOL" : "YOPIQ"}</span></td>
+            <td><button class="exam-mini" data-a="qs" data-id="${t.id}">Savollar</button>
+            <button class="exam-mini" data-a="toggleTest" data-id="${t.id}" data-m="${m}" data-val="${!t.is_active}">${t.is_active ? "Yopish" : "Ochish"}</button>
+            <button class="exam-mini" data-a="delTest" data-id="${t.id}" data-m="${m}">O‘chirish</button></td></tr>`;
+        }).join("") || '<tr><td colspan="6">Hali test yo‘q. Yuqoridagi forma orqali yarating.</td></tr>';
+        screen(head(m + " — TESTLAR", logoutBtn) + tabs +
+          `<form class="exam-form ex-wide" data-form="newTest" data-m="${m}"><div class="ex-grid3">
+            <div><label>Test nomi</label><input name="title" required maxlength="120" placeholder="Masalan: 1-nazorat"></div>
+            <div><label>Savollar soni</label><input name="qc" type="number" min="1" max="200" value="10" required></div>
+            <div><label>Vaqt (daqiqa)</label><input name="tm" type="number" min="1" max="600" value="20" required></div>
+            <button class="exam-submit" type="submit">YARATISH</button></div></form>` +
+          `<div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>TEST</th><th>BAZADA SAVOL</th><th>BERILADIGAN</th><th>VAQT</th><th>HOLAT</th><th>AMALLAR</th></tr></thead><tbody>${rows}</tbody></table></div>` + errBox, hub);
+      } else {
+        const { data, error } = await sb.from("attempts").select("*, tests!inner(title,module), profiles(full_name,login)").eq("tests.module", m).order("started_at", { ascending: false });
+        if (error) throw error;
+        const users = new Set(data.map((a) => a.user_id)).size;
+        const rows = data.map((a) => {
+          const done = !!a.finished_at, pct = done && a.total ? Math.round(100 * a.score / a.total) : null;
+          const dur = done ? Math.round((new Date(a.finished_at) - new Date(a.started_at)) / 1000) : null;
+          const p = a.profiles || {};
+          return `<tr><td>${esc(p.full_name)}</td><td>${esc(p.login)}</td><td>${esc(a.tests.title)}</td>
+            <td>${done ? `<b>${a.score}/${a.total}</b> (${pct}%)` : '<span class="badge">JARAYONDA</span>'}</td><td>${fmtDur(dur)}</td><td>${fmtDate(a.started_at)}</td>
+            <td><button class="exam-mini" data-a="delAttempt" data-id="${a.id}" data-m="${m}">Qayta topshirishga ruxsat</button></td></tr>`;
+        }).join("") || '<tr><td colspan="7">Hali hech kim test topshirmagan.</td></tr>';
+        screen(head(m + " — NATIJALAR", logoutBtn) + tabs + `<p class="ex-muted">Kirgan foydalanuvchilar: <b>${users}</b> · Urinishlar: <b>${data.length}</b></p>` +
+          `<div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>ISM</th><th>LOGIN</th><th>TEST</th><th>NATIJA</th><th>SARFLANGAN VAQT</th><th>BOSHLANGAN</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` + errBox, hub);
+      }
+    }
+
+    /* ---------- ADMIN: savollar ---------- */
+    async function questionsScreen(id) {
+      const [{ data: t, error: e1 }, { data: qs, error: e2 }] = await Promise.all([
+        sb.from("tests").select("*").eq("id", id).single(),
+        sb.from("questions").select("*").eq("test_id", id).order("created_at")]);
+      if (e1 || e2) throw (e1 || e2);
+      const list = qs.map((q, i) => `<div class="ex-q"><p><b>${i + 1}.</b> ${esc(q.body)}</p>
+        ${q.options.map((o, j) => `<div class="ex-opt ${j === q.correct ? "ok" : ""}">${"ABCD"[j]}) ${esc(o)}${j === q.correct ? " ✔" : ""}</div>`).join("")}
+        <button class="exam-mini" data-a="delQ" data-id="${q.id}" data-t="${id}">O‘chirish</button></div>`).join("") || '<p class="ex-muted">Hali savol yo‘q.</p>';
+      screen(head(esc(t.title) + " — SAVOLLAR", logoutBtn) +
+        `<p class="ex-muted">${t.module} · bazada ${qs.length} ta savol · talabaga ${t.question_count} ta tasodifiy savol beriladi · ${t.time_limit_min} daqiqa</p>
+        <form class="exam-form ex-wide" data-form="newQ" data-t="${id}">
+          <label>Savol matni</label><textarea name="body" required></textarea>
+          <div class="ex-grid2"><div><label>A variant</label><input name="o0" required></div><div><label>B variant</label><input name="o1" required></div>
+          <div><label>C variant</label><input name="o2" required></div><div><label>D variant</label><input name="o3" required></div></div>
+          <label>To‘g‘ri javob</label><select name="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          <button class="exam-submit" type="submit">SAVOL QO‘SHISH</button></form>
+        <div class="exam-form ex-wide"><label style="margin-top:0">JSON fayldan qo‘shish</label>
+          <p class="ex-muted" style="margin:4px 0 10px">Fayl savollar ro‘yxati bo‘lishi kerak: <code>savol</code>, <code>variantlar</code> (2–4 ta) va <code>javob</code> (A–D, 0–3 yoki variant matni).</p>
+          <input type="file" accept=".json,application/json" data-json="${id}">
+          <button class="exam-mini" style="margin-top:10px" data-a="sample" type="button">Namuna faylni yuklab olish</button></div>` + errBox + list, () => adminModule(t.module, "tests"));
+    }
+
+    /* ---------- FOYDALANUVCHI: modul va test topshirish ---------- */
+    async function userModule(m) {
+      curMod = m;
+      const [{ data: tests, error: e1 }, { data: att, error: e2 }] = await Promise.all([
+        sb.from("tests").select("*").eq("module", m).eq("is_active", true).order("created_at", { ascending: false }),
+        sb.from("attempts").select("test_id,score,total,finished_at").eq("user_id", me.id)]);
+      if (e1 || e2) throw (e1 || e2);
+      const by = {}; att.forEach((a) => { by[a.test_id] = a; });
+      const rows = tests.map((t) => {
+        const a = by[t.id];
+        const act = a && a.finished_at ? `<span class="badge on">${a.score}/${a.total} (${a.total ? Math.round(100 * a.score / a.total) : 0}%)</span>`
+          : `<button class="exam-mini" data-a="start" data-id="${t.id}">${a ? "DAVOM ETISH" : "BOSHLASH"}</button>`;
+        return `<tr><td>${esc(t.title)}</td><td>${t.question_count}</td><td>${t.time_limit_min} daq</td><td>${act}</td></tr>`;
+      }).join("") || '<tr><td colspan="4">Bu modulda hozircha faol test yo‘q.</td></tr>';
+      screen(head(m + " — TESTLAR", logoutBtn) + `<div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>TEST</th><th>SAVOLLAR</th><th>VAQT</th><th>HOLAT</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+        '<p class="ex-muted">Har bir testni faqat bir marta topshirish mumkin.</p>' + errBox, hub);
+    }
+    async function startTest(id) {
+      if (!confirm("Testni boshlaysizmi? Vaqt hisoblanadi va testni faqat bir marta topshirish mumkin.")) return;
+      const { data, error } = await sb.rpc("start_test", { p_test: id });
+      if (error) throw error;
+      renderTest(data);
+    }
+    function renderTest(d) {
+      submitting = false;
+      const qs = d.questions.map((q, i) => `<div class="ex-q"><p><b>${i + 1}.</b> ${esc(q.body)}</p>
+        ${q.options.map((o, j) => `<label class="ex-opt"><input type="radio" name="q_${q.id}" value="${j}"> ${"ABCD"[j]}) ${esc(o)}</label>`).join("")}</div>`).join("");
+      screen(`<div class="ex-bar"><b>${esc(d.title)}</b><span class="ex-timer" id="exTimer">--:--</span></div>${qs}
+        <button class="exam-submit" data-a="finish" type="button">YAKUNLASH</button>`,
+        () => { if (confirm("Testdan chiqasizmi? Vaqt davom etadi, keyin qaytib davom ettirishingiz mumkin.")) userModule(curMod); });
+      const deadline = Date.now() + d.remaining * 1000, el = $("exTimer");
+      const tick = () => {
+        const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+        el.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+        el.classList.toggle("low", left <= 60);
+        if (left <= 0) { clearInterval(timerId); finishTest(d.attempt_id, true); }
+      };
+      tick(); if (d.remaining > 0) timerId = setInterval(tick, 500);
+      body.dataset.attempt = d.attempt_id;
+    }
+    async function finishTest(attemptId, auto) {
+      if (submitting) return;
+      if (!auto && !confirm("Testni yakunlaysizmi?")) return;
+      submitting = true; clearInterval(timerId);
+      const answers = {};
+      body.querySelectorAll("input[type=radio]:checked").forEach((r) => { answers[r.name.slice(2)] = r.value; });
+      const { data, error } = await sb.rpc("submit_test", { p_attempt: attemptId, p_answers: answers });
+      if (error) { submitting = false; throw error; }
+      const pct = data.total ? Math.round(100 * data.score / data.total) : 0;
+      screen(`<div class="exam-user" style="margin:24px auto"><h2>${auto ? "Vaqt tugadi" : "Test yakunlandi"}</h2>
+        <div class="ex-score">${data.score} / ${data.total}</div><p>${pct}%</p>
+        ${data.late ? '<p class="ex-muted">Vaqt o‘tib ketgani sababli javoblar hisobga olinmadi.</p>' : ""}
+        <button class="exam-submit" data-a="umod" data-m="${curMod}" type="button">MODULGA QAYTISH</button></div>`, () => userModule(curMod));
+    }
+
+    /* ---------- hodisalar ---------- */
+    const LET = { A: 0, B: 1, C: 2, D: 3 };
+    function normQuestion(q, i) {
+      const pick = (...k) => { for (const x of k) if (q && q[x] != null) return q[x]; };
+      const text = String(pick("savol", "body", "question", "matn") || "").trim();
+      const opts = pick("variantlar", "options", "variants", "javoblar");
+      let ans = pick("javob", "correct", "togri", "answer", "to_g_ri");
+      const bad = (m) => { throw new Error((i + 1) + "-savol: " + m); };
+      if (!text) bad("savol matni yo‘q");
+      if (!Array.isArray(opts) || opts.length < 2 || opts.length > 4) bad("variantlar 2 dan 4 tagacha bo‘lishi kerak");
+      const options = opts.map((o) => String(o).trim());
+      if (options.some((o) => !o)) bad("bo‘sh variant bor");
+      let idx = -1;
+      if (typeof ans === "number") idx = ans;
+      else if (typeof ans === "string") {
+        const t = ans.trim();
+        if (/^[A-Da-d]$/.test(t)) idx = LET[t.toUpperCase()];
+        else if (options.includes(t)) idx = options.indexOf(t);
+        else if (/^[0-3]$/.test(t)) idx = +t;
+      }
+      if (!Number.isInteger(idx) || idx < 0 || idx >= options.length) bad("to‘g‘ri javob aniqlanmadi");
+      return { body: text, options, correct: idx };
+    }
+    async function importJson(input) {
+      const file = input.files && input.files[0]; if (!file) return;
+      const testId = input.dataset.json, err = $("appErr");
+      try {
+        let data = JSON.parse(await file.text());
+        if (data && !Array.isArray(data)) data = data.savollar || data.questions;
+        if (!Array.isArray(data) || !data.length) throw new Error("Fayl ichida savollar ro‘yxati topilmadi.");
+        const rows = data.map((q, i) => ({ test_id: testId, ...normQuestion(q, i) }));
+        if (!confirm(rows.length + " ta savol qo‘shiladi. Davom etasizmi?")) { input.value = ""; return; }
+        for (let k = 0; k < rows.length; k += 100) {
+          const { error } = await sb.from("questions").insert(rows.slice(k, k + 100));
+          if (error) throw error;
+        }
+        showNotice(rows.length + " ta savol qo‘shildi.");
+        questionsScreen(testId);
+      } catch (e) {
+        input.value = "";
+        const m = e instanceof SyntaxError ? "JSON fayl noto‘g‘ri tuzilgan: " + e.message : msg(e);
+        if (err) err.textContent = m; else showNotice(m);
+      }
+    }
+    body.addEventListener("change", (e) => { if (e.target.matches("input[data-json]")) importJson(e.target); });
+
+    const H = {
+      sample: () => {
+        const ex = [{ savol: "2 + 2 * 3 nimaga teng?", variantlar: ["12", "10", "8", "6"], javob: "C" }, { savol: "sin(0) ning qiymati?", variantlar: ["1", "-1", "0", "0.5"], javob: 2 }];
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(ex, null, 2)], { type: "application/json" }));
+        a.download = "namuna_savollar.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      },
+      logout, users: usersScreen, hub,
+      amod: (d) => adminModule(d.m, "tests"),
+      atab: (d) => adminModule(d.m, d.tab),
+      umod: (d) => userModule(d.m),
+      start: (d) => startTest(d.id),
+      finish: () => finishTest(body.dataset.attempt, false),
+      qs: (d) => questionsScreen(d.id),
+      uactive: async (d) => { const { error } = await sb.from("profiles").update({ is_active: d.val === "true" }).eq("id", d.id); if (error) throw error; usersScreen(); },
+      urole: async (d) => { const { error } = await sb.from("profiles").update({ role: d.val }).eq("id", d.id); if (error) throw error; usersScreen(); },
+      toggleTest: async (d) => { const { error } = await sb.from("tests").update({ is_active: d.val === "true" }).eq("id", d.id); if (error) throw error; adminModule(d.m, "tests"); },
+      delTest: async (d) => { if (!confirm("Testni savollari va natijalari bilan birga o‘chirasizmi?")) return; const { error } = await sb.from("tests").delete().eq("id", d.id); if (error) throw error; adminModule(d.m, "tests"); },
+      delQ: async (d) => { if (!confirm("Savolni o‘chirasizmi?")) return; const { error } = await sb.from("questions").delete().eq("id", d.id); if (error) throw error; questionsScreen(d.t); },
+      delAttempt: async (d) => { if (!confirm("Natija o‘chiriladi va foydalanuvchi testni qayta topshira oladi. Davom etasizmi?")) return; const { error } = await sb.from("attempts").delete().eq("id", d.id); if (error) throw error; adminModule(d.m, "results"); }
+    };
+    const FORMS = {
+      newTest: async (f) => {
+        const v = new FormData(f), qc = parseInt(v.get("qc"), 10), tm = parseInt(v.get("tm"), 10), title = String(v.get("title")).trim();
+        if (!title || !(qc > 0) || !(tm > 0)) throw new Error("Maydonlarni to‘g‘ri to‘ldiring.");
+        const { error } = await sb.from("tests").insert({ module: f.dataset.m, title, question_count: qc, time_limit_min: tm });
+        if (error) throw error; adminModule(f.dataset.m, "tests");
+      },
+      newQ: async (f) => {
+        const v = new FormData(f);
+        const { error } = await sb.from("questions").insert({ test_id: f.dataset.t, body: String(v.get("body")).trim(), options: [0, 1, 2, 3].map((i) => String(v.get("o" + i)).trim()), correct: parseInt(v.get("correct"), 10) });
+        if (error) throw error; questionsScreen(f.dataset.t);
+      }
+    };
+    const fail = (e) => { const b = $("appErr"); if (b) b.textContent = msg(e); else showNotice(msg(e)); };
+    body.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-a]"); if (!b || b.disabled || !H[b.dataset.a]) return;
+      Promise.resolve().then(() => H[b.dataset.a](b.dataset)).catch(fail);
+    });
+    body.addEventListener("submit", (e) => {
+      e.preventDefault(); const f = e.target;
+      if (FORMS[f.dataset.form]) Promise.resolve().then(() => FORMS[f.dataset.form](f)).catch(fail);
+    });
+
+    $("examGoReg").onclick = () => setView("reg");
+    $("examGoLogin").onclick = async () => {
+      setView("login");
+      if (!sb) return;
+      try { const p = await loadProfile(); if (p) await enter(p); } catch (e) { /* sessiya yo'q */ }
+    };
+    $("examBack").onclick = () => {
+      if ($("examApp").classList.contains("active")) { if (backFn) backFn(); }
+      else if ($("examChoice").classList.contains("active")) returnToHome();
+      else setView("choice");
+    };
+
+    $("examRegForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = $("regErr"), login = normLogin(regLogin.value);
+      if (!sb) { err.textContent = NOCONF; return; }
+      if (!validLogin(login)) { err.textContent = "Login 3–30 ta belgi: lotin harflari, raqam, nuqta, chiziq."; return; }
+      if (regPass.value.length < 6) { err.textContent = "Parol kamida 6 belgidan iborat bo‘lsin."; return; }
+      if (regPass.value !== regPass2.value) { err.textContent = "Parollar bir xil emas."; return; }
+      err.textContent = "Yuborilmoqda...";
+      const { data, error } = await sb.auth.signUp({ email: toEmail(login), password: regPass.value, options: { data: { full_name: regName.value.trim(), login } } });
+      if (error) { err.textContent = msg(error); return; }
+      err.textContent = ""; e.target.reset();
+      if (data.session) await sb.auth.signOut();
+      setView("login");
+      showNotice("Ro‘yxatdan o‘tdingiz. Endi login va parol bilan kiring.");
+    });
+    $("examLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = $("logErr");
+      if (!sb) { err.textContent = NOCONF; return; }
+      err.textContent = "Tekshirilmoqda...";
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email: toEmail(normLogin(logLogin.value)), password: logPass.value });
+        if (error) throw error;
+        const p = await loadProfile(data.user.id);
+        err.textContent = ""; e.target.reset();
+        await enter(p);
+      } catch (ex) { err.textContent = msg(ex); }
+    });
+  })();
   document.getElementById("lecturesBack").addEventListener("click", returnToHome);
   document.getElementById("modulesBack").addEventListener("click", returnToHome);
   document.getElementById("matlabHome").addEventListener("click", returnToHome);
