@@ -810,6 +810,10 @@ button,
 .exam-form textarea,.exam-form select{width:100%;padding:12px 14px;border:1px solid #2c4a73;border-radius:10px;background:rgba(6,12,26,.8);color:#fff;font:15px "Segoe UI",Arial,sans-serif;outline:none}
 .exam-form textarea{min-height:70px;resize:vertical}
 .ex-wide{width:100%;margin:0 0 16px;padding:18px}
+.ex-stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.ex-stat{display:flex;align-items:center;gap:14px;padding:10px 18px;border:1px solid rgba(125,190,255,.3);border-left:4px solid #f2b84b;border-radius:12px;background:rgba(10,20,40,.8);color:#a9c7ee;font:700 13px "Segoe UI",Arial,sans-serif}
+.ex-stat b{font:800 28px/1 "Segoe UI",Arial,sans-serif;color:#f2b84b}
+.ex-stat small{display:block;margin-top:2px;font-weight:600;color:#7f9ac2}
 .ex-grid3{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
 .ex-grid3 label{margin-top:0}.ex-grid3 .exam-submit{margin:0;width:auto;padding:12px 20px}
 .ex-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -1600,9 +1604,38 @@ Topshiriqni kiriting yoki yuqoridagi namunaviy masalalardan birini tanlang. AI m
     const fmtDate = (d) => d ? new Date(d).toLocaleString("uz-UZ", { dateStyle: "short", timeStyle: "short" }) : "—";
     const fmtDur = (sec) => sec == null ? "—" : Math.floor(sec / 60) + " daq " + String(sec % 60).padStart(2, "0") + " son";
 
+    /* ---------- ADMIN: foydalanuvchilar soni (doim ko'rinib turadi) ---------- */
+    let userCnt = null;
+    function userStatHtml() {
+      const n = userCnt ? userCnt.total : "…";
+      const sub = userCnt ? "Faol: " + userCnt.active + " · Bloklangan: " + userCnt.blocked : "Yuklanmoqda…";
+      return '<div class="ex-stats"><div class="ex-stat"><b data-user-count>' + n + '</b><span>FOYDALANUVCHILAR SONI<small data-user-count-sub>' + sub + '</small></span></div></div>';
+    }
+    async function fillUserCount() {
+      if (!sb || !me || me.role !== "admin") return;
+      try {
+        const all = await sb.from("profiles").select("id", { count: "exact", head: true }).neq("role", "admin");
+        if (all.error) throw all.error;
+        const blk = await sb.from("profiles").select("id", { count: "exact", head: true }).neq("role", "admin").eq("is_active", false);
+        if (blk.error) throw blk.error;
+        const total = all.count || 0, blocked = blk.count || 0;
+        userCnt = { total: total, blocked: blocked, active: Math.max(total - blocked, 0) };
+        document.querySelectorAll("[data-user-count]").forEach((el) => { el.textContent = total; });
+        document.querySelectorAll("[data-user-count-sub]").forEach((el) => { el.textContent = "Faol: " + userCnt.active + " · Bloklangan: " + blocked; });
+      } catch (e) {
+        document.querySelectorAll("[data-user-count]").forEach((el) => { el.textContent = "—"; });
+        document.querySelectorAll("[data-user-count-sub]").forEach((el) => { el.textContent = "Sonni olib bo‘lmadi"; });
+      }
+    }
+
     function screen(html, back) {
       clearInterval(timerId); timerId = null;
       body.innerHTML = html; backFn = back || null; setView("app");
+      if (me && me.role === "admin") {
+        const h = body.querySelector(".exam-admin-head");
+        if (h) h.insertAdjacentHTML("afterend", userStatHtml());
+        fillUserCount();
+      }
       $("examApp").parentElement.scrollTop = 0;
     }
     const head = (title, right) => `<div class="exam-admin-head"><h2>${title}</h2><div>${right || ""}</div></div>`;
