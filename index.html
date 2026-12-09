@@ -4443,5 +4443,528 @@ solve(f(x)=0, x);</pre>
   if(reduce) draw(); else loop();
 })();
 </script>
+<style id="quantyx-home-pro">
+/* ===== QUANTYX · BOSH SAHIFA KENGAYTMASI: statistika, metodika, laboratoriya, paketlar ===== */
+.qx-wrap{position:relative;z-index:2;flex:none;width:min(1180px,calc(100% - 40px));margin:0 auto}
+.qx-sec{padding:clamp(34px,6vw,72px) 0 0;scroll-margin-top:136px}
+.qx-eyebrow{display:inline-block;font:700 11px/1 var(--mf-font);letter-spacing:.26em;color:#8fd0ff;text-transform:uppercase}
+.qx-h2{margin:10px 0 0;font:700 clamp(26px,3.6vw,42px)/1.1 var(--mf-head);letter-spacing:-.015em;color:#fff}
+.qx-h2 span{background:linear-gradient(100deg,#9bd0ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qx-lead{margin:12px 0 0;max-width:720px;color:var(--mf-mute);font:500 clamp(14px,1.4vw,16.5px)/1.7 var(--mf-font)}
+.qx-card{border:1px solid var(--mf-line);border-radius:22px;background:var(--mf-card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 22px 50px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.qx-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.qx-reveal.in{opacity:1;transform:none}
+
+/* sticky bo'lim navigatsiyasi */
+.qx-subnav{position:sticky;top:64px;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);
+  border:1px solid var(--mf-line);border-radius:999px;background:rgba(6,11,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.qx-subnav a{color:var(--mf-mute);text-decoration:none;font:700 12px/1 var(--mf-font);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;transition:.2s}
+.qx-subnav a:hover,.qx-subnav a.on{color:#fff;background:rgba(0,201,167,.16)}
+
+/* statistika */
+.qx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.qx-stat{position:relative;overflow:hidden;padding:22px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.qx-stat::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--k,#3b82f6),transparent 70%);opacity:.35}
+.qx-stat .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 19px/1 "Cambria Math",serif;color:#fff;background:linear-gradient(135deg,var(--k,#3b82f6),#0b1326);box-shadow:0 8px 20px -8px var(--k,#3b82f6)}
+.qx-stat b{display:block;font:700 clamp(30px,3.4vw,44px)/1 var(--mf-head);color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qx-stat span{display:block;margin-top:6px;color:#c4d3ee;font:700 12px/1.35 var(--mf-font);letter-spacing:.08em;text-transform:uppercase}
+.qx-stat small{display:block;margin-top:4px;color:var(--mf-mute);font:500 12px/1.4 var(--mf-font)}
+.qx-live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--mf-mute);font:600 12px/1 var(--mf-font)}
+.qx-live i{width:8px;height:8px;border-radius:50%;background:#64748b}
+.qx-live.ok i{background:var(--mf-a);box-shadow:0 0 0 0 rgba(0,201,167,.7);animation:mfPulse 2s infinite}
+
+/* metodika */
+.qx-method{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;margin-top:26px}
+.qx-phases{padding:22px}
+.qx-phasebar{display:flex;gap:6px;margin-bottom:16px}
+.qx-phasebar button{flex:var(--w,1) 1 0;min-width:0;appearance:none;border:0;cursor:pointer;padding:0;background:transparent;text-align:left;color:var(--mf-mute);font:700 11px/1.3 var(--mf-font)}
+.qx-phasebar button i{display:block;height:6px;border-radius:6px;background:rgba(148,174,214,.2);overflow:hidden;margin-bottom:8px;position:relative}
+.qx-phasebar button i::after{content:"";position:absolute;inset:0;transform:scaleX(var(--p,0));transform-origin:left;background:linear-gradient(90deg,#3b82f6,#00c9a7)}
+.qx-phasebar button.on{color:#fff}
+.qx-phasebar button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qx-phasebody{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:230px}
+.qx-phasehead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qx-phasehead h3{margin:0;font:700 clamp(20px,2.2vw,26px)/1.2 var(--mf-head);color:#fff}
+.qx-time{font:700 12px/1 var(--mf-font);letter-spacing:.12em;color:#04101f;background:linear-gradient(135deg,#f2b84b,#fcd989);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.qx-role{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--mf-line)}
+.qx-role h4{margin:0 0 6px;font:700 11px/1 var(--mf-font);letter-spacing:.18em;text-transform:uppercase;color:#8fd0ff}
+.qx-role.s h4{color:#5eead4}
+.qx-role p{margin:0;color:#dfe9fb;font:500 14px/1.6 var(--mf-font)}
+.qx-tool{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mf-mute);font:600 12.5px/1.4 var(--mf-font)}
+.qx-tool em{font-style:normal;color:#cfe3ff;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,201,167,.4);background:rgba(0,201,167,.08)}
+.qx-ctrl{display:flex;gap:8px;margin-top:16px;align-items:center}
+.qx-btn{appearance:none;cursor:pointer;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:11px 20px;color:#fff;font:800 12px/1 var(--mf-font);letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(135deg,#2563eb,#0ea5e9);box-shadow:0 12px 28px -14px rgba(37,99,235,.9);transition:.2s}
+.qx-btn:hover{background:linear-gradient(135deg,#3b82f6,#00c9a7);transform:translateY(-2px)}
+.qx-btn.ghost{background:rgba(255,255,255,.05);box-shadow:none}
+.qx-btn:focus-visible,.qx-phasebar button:focus-visible,.qx-bloom button:focus-visible,.qx-opt:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.qx-bloom{padding:22px;display:flex;flex-direction:column;gap:8px}
+.qx-bloom h3{margin:0 0 6px;font:700 18px/1.2 var(--mf-head);color:#fff}
+.qx-bloom button{appearance:none;cursor:pointer;display:flex;align-items:center;gap:10px;width:var(--w,100%);align-self:center;text-align:left;border:1px solid var(--mf-line);border-radius:12px;padding:11px 14px;color:#dfe9fb;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--k) 28%,transparent),rgba(255,255,255,.03));font:700 13px/1.2 var(--mf-font);transition:.2s}
+.qx-bloom button small{margin-left:auto;font:600 11px/1 var(--mf-font);color:var(--mf-mute)}
+.qx-bloom button:hover,.qx-bloom button.on{border-color:var(--k);transform:translateX(4px);color:#fff}
+.qx-bloomnote{margin:6px 0 0;color:var(--mf-mute);font:500 13px/1.6 var(--mf-font);min-height:60px}
+.qx-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.qx-pr{padding:20px}
+.qx-pr b{display:block;font:700 15px/1.3 var(--mf-head);color:#fff;margin:10px 0 6px}
+.qx-pr p{margin:0;color:var(--mf-mute);font:500 13px/1.6 var(--mf-font)}
+.qx-pr .n{font:800 12px/1 var(--mf-font);letter-spacing:.2em;color:var(--mf-a)}
+
+/* laboratoriya */
+.qx-lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;margin-top:26px}
+.qx-plot{padding:14px;position:relative}
+.qx-plot canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;background:#050b18;cursor:crosshair;touch-action:none}
+.qx-readout{position:absolute;left:26px;top:26px;padding:8px 12px;border-radius:10px;background:rgba(4,8,19,.8);border:1px solid var(--mf-line);color:#cfe3ff;font:600 12px/1.5 "Cambria Math",Consolas,monospace;pointer-events:none}
+.qx-panel{padding:20px;display:flex;flex-direction:column;gap:12px}
+.qx-field label{display:flex;justify-content:space-between;color:#c4d3ee;font:700 12px/1 var(--mf-font);letter-spacing:.06em;margin-bottom:6px}
+.qx-field label output{color:#5eead4;font-variant-numeric:tabular-nums}
+.qx-field input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--mf-line);background:rgba(255,255,255,.05);color:#fff;font:600 15px/1 "Cambria Math",Consolas,monospace;outline:none}
+.qx-field input[type=text]:focus{border-color:var(--mf-a);box-shadow:0 0 0 3px rgba(0,201,167,.18)}
+.qx-field input[type=text].bad{border-color:#f87171}
+.qx-field input[type=range]{width:100%;accent-color:#00c9a7}
+.qx-presets{display:flex;gap:6px;flex-wrap:wrap}
+.qx-presets button{appearance:none;cursor:pointer;border:1px solid var(--mf-line);background:rgba(255,255,255,.04);color:#cfe3ff;border-radius:999px;padding:7px 11px;font:700 11.5px/1 "Cambria Math",Consolas,monospace;transition:.2s}
+.qx-presets button:hover{border-color:var(--mf-a);color:#fff}
+.qx-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.qx-err{min-height:16px;color:#fca5a5;font:600 12px/1.3 var(--mf-font)}
+.qx-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.qx-metric{padding:14px 16px}
+.qx-metric span{display:block;color:var(--mf-mute);font:700 10.5px/1 var(--mf-font);letter-spacing:.1em}
+.qx-metric b{display:block;margin-top:8px;color:#fff;font:700 17px/1.3 "Cambria Math",Consolas,monospace;word-break:break-word}
+.qx-code{margin-top:14px;overflow:hidden}
+.qx-tabs{display:flex;border-bottom:1px solid var(--mf-line)}
+.qx-tabs button{flex:1;appearance:none;border:0;cursor:pointer;padding:14px 10px;background:transparent;color:var(--mf-mute);font:800 12px/1 var(--mf-font);letter-spacing:.16em;border-bottom:2px solid transparent;transition:.2s}
+.qx-tabs button.on{color:#fff;border-color:var(--c);background:rgba(255,255,255,.03)}
+.qx-codebody{position:relative;padding:16px 18px}
+.qx-codebody pre{margin:0;white-space:pre-wrap;word-break:break-word;color:#d6e6ff;font:500 13.5px/1.7 Consolas,"Courier New",monospace;min-height:120px}
+.qx-copy{position:absolute;right:12px;top:12px;appearance:none;cursor:pointer;border:1px solid var(--mf-line);background:rgba(255,255,255,.06);color:#cfe3ff;border-radius:8px;padding:7px 11px;font:700 11px/1 var(--mf-font);letter-spacing:.08em}
+.qx-copy:hover{border-color:var(--mf-a)}
+
+/* paketlar */
+.qx-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.qx-pkc{position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left;color:inherit;font:inherit;appearance:none}
+.qx-pkc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 28px 54px -24px var(--c)}
+.qx-pkc:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.qx-pkc::before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.3}
+.qx-pkc h3{margin:0;font:700 26px/1 var(--mf-head);color:#fff;letter-spacing:.02em}
+.qx-pkc p{margin:0;color:var(--mf-mute);font:500 13.5px/1.6 var(--mf-font)}
+.qx-bar{display:grid;grid-template-columns:96px 1fr 32px;align-items:center;gap:10px;color:#c4d3ee;font:600 12px/1 var(--mf-font)}
+.qx-bar i{height:6px;border-radius:6px;background:rgba(148,174,214,.18);overflow:hidden}
+.qx-bar i::after{content:"";display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--c),#fff);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.qx-in .qx-bar i::after{width:var(--v)}
+.qx-go{margin-top:auto;color:#fff;font:800 12px/1 var(--mf-font);letter-spacing:.14em}
+.qx-table{margin-top:18px;overflow:auto}
+.qx-table table{width:100%;border-collapse:collapse;min-width:620px}
+.qx-table th,.qx-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--mf-line);font:600 13.5px/1.4 var(--mf-font);color:#dfe9fb}
+.qx-table th{color:#8fd0ff;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.qx-table tr:last-child td{border-bottom:0}
+.qx-table td:first-child{color:#fff}
+
+/* yo'l xaritasi */
+.qx-road{margin-top:26px;padding:22px}
+.qx-roadtop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.qx-ring{position:relative;width:74px;height:74px;flex:none}
+.qx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qx-ring circle{fill:none;stroke-width:8}
+.qx-ring .bg{stroke:rgba(148,174,214,.2)}
+.qx-ring .fg{stroke:url(#qxg);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .8s}
+.qx-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 16px/1 var(--mf-head);color:#fff}
+.qx-roadtop p{margin:0;color:var(--mf-mute);font:500 14px/1.6 var(--mf-font);flex:1;min-width:220px}
+.qx-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qx-grp{padding:16px;border:1px solid var(--mf-line);border-radius:16px;background:rgba(255,255,255,.03)}
+.qx-grp h4{margin:0 0 12px;font:800 12px/1 var(--mf-font);letter-spacing:.16em;color:var(--c);text-transform:uppercase}
+.qx-lec{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;appearance:none;border:0;background:transparent;cursor:pointer;color:#cfe0fb;padding:7px 4px;border-radius:8px;font:600 12.5px/1.4 var(--mf-font)}
+.qx-lec:hover{background:rgba(255,255,255,.06);color:#fff}
+.qx-lec i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 10.5px/1 var(--mf-font);font-style:normal;border:1.5px solid var(--c);color:var(--c)}
+.qx-lec.done i{background:var(--c);color:#04101f}
+.qx-lec span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* diagnostika */
+.qx-quiz{margin-top:26px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+.qx-qn{color:var(--mf-a);font:800 12px/1 var(--mf-font);letter-spacing:.2em}
+.qx-q{margin:10px 0 16px;font:700 clamp(18px,2vw,23px)/1.4 var(--mf-head);color:#fff}
+.qx-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qx-opt{appearance:none;cursor:pointer;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--mf-line);background:rgba(255,255,255,.04);color:#dfe9fb;font:600 14.5px/1.4 "Cambria Math",var(--mf-font);transition:.2s}
+.qx-opt:hover:not(:disabled){border-color:#60a5fa;transform:translateY(-2px)}
+.qx-opt.ok{border-color:#34d399;background:rgba(52,211,153,.16);color:#fff}
+.qx-opt.no{border-color:#f87171;background:rgba(248,113,113,.14);color:#fff}
+.qx-why{min-height:24px;margin-top:14px;color:#b7c8e6;font:500 13.5px/1.6 var(--mf-font)}
+.qx-score{text-align:center;padding:18px;border-radius:18px;border:1px solid var(--mf-line);background:rgba(255,255,255,.03)}
+.qx-score b{display:block;font:700 42px/1 var(--mf-head);color:#fff}
+.qx-score span{display:block;margin-top:8px;color:var(--mf-mute);font:700 11px/1.4 var(--mf-font);letter-spacing:.14em;text-transform:uppercase}
+
+.qx-foot{margin:clamp(40px,7vw,90px) auto 0;padding:34px 0 46px;border-top:1px solid var(--mf-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--mf-mute);font:500 13px/1.6 var(--mf-font)}
+.qx-foot b{color:#fff;font-family:var(--mf-head);letter-spacing:.14em}
+
+@media (max-width:1060px){
+  .qx-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .qx-method,.qx-lab{grid-template-columns:1fr}
+  .qx-principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qx-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .qx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qx-pk{grid-template-columns:1fr}
+  .qx-phasebody,.qx-metrics,.qx-opts,.qx-principles,.qx-groups{grid-template-columns:1fr}
+  .qx-quiz{grid-template-columns:1fr}
+  .qx-phasebar button span{display:none}
+  .qx-subnav{top:64px;overflow-x:auto;flex-wrap:nowrap;border-radius:18px}
+  .qx-subnav a{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .qx-reveal{opacity:1;transform:none;transition:none}
+  .qx-bar i::after{transition:none}
+  .qx-live.ok i{animation:none}
+}
+</style>
+
+<script id="quantyx-home-pro-js">
+/* QUANTYX · bosh sahifa kengaytmasi. Mavjud ma'lumot va mantiqqa tegmaydi; faqat yangi bo'limlar qo'shadi. */
+(function(){
+'use strict';
+var stage=document.querySelector('.stage'); if(!stage) return;
+var actions=stage.querySelector('.actions');
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var $=function(s,r){return (r||document).querySelector(s);};
+function el(tag,cls,html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+var LEC=[]; try{ LEC=lectureTitles.map(function(t){return t.split(String.fromCharCode(92)+'n').join(' ');}); }catch(e){}
+var nLec=LEC.length||25;
+var nMod=document.querySelectorAll('.matlab-page').length;
+
+var wrap=el('div','qx-wrap');
+wrap.innerHTML=
+'<nav class="qx-subnav" aria-label="Bo‘limlar">'+
+ '<a href="#qx-stats">Statistika</a><a href="#qx-method">Metodika</a><a href="#qx-lab">Laboratoriya</a><a href="#qx-pk">Dasturlar paketi</a><a href="#qx-road">Yo‘l xaritasi</a><a href="#qx-quiz">Diagnostika</a></nav>'+
+
+/* 1. STATISTIKA */
+'<section class="qx-sec qx-reveal" id="qx-stats"><span class="qx-eyebrow">Platforma ko‘rsatkichlari</span>'+
+ '<h2 class="qx-h2">Raqamlarda <span>QUANTYX AI</span></h2>'+
+ '<p class="qx-lead">Foydalanuvchilar soni va platforma resurslari shu yerning o‘zida, real vaqtda yangilanib turadi.</p>'+
+ '<div class="qx-stats">'+
+  '<div class="qx-card qx-stat" style="--k:#3b82f6"><div class="ic">👥</div><div><b data-s="users">…</b><span>Foydalanuvchilar</span><small data-s="users-sub">Yuklanmoqda…</small></div></div>'+
+  '<div class="qx-card qx-stat" style="--k:#00c9a7"><div class="ic">∑</div><div><b data-n="'+nLec+'">0</b><span>Ma’ruzalar</span><small>PDF materiallar bilan</small></div></div>'+
+  '<div class="qx-card qx-stat" style="--k:#f2b84b"><div class="ic">ƒ</div><div><b data-n="3">0</b><span>Dasturiy paket</span><small>MATLAB · MATHCAD · MAPLE</small></div></div>'+
+  '<div class="qx-card qx-stat" style="--k:#8b5cf6"><div class="ic">⚙</div><div><b data-n="'+nMod+'">0</b><span>Amaliy modullar</span><small>Matematika, fizika, muhandislik, AI</small></div></div>'+
+  '<div class="qx-card qx-stat" style="--k:#f472b6"><div class="ic">✓</div><div><b data-s="tests">…</b><span>Testlar</span><small data-s="att-sub">Yuklanmoqda…</small></div></div>'+
+ '</div><div class="qx-live" id="qxLive"><i></i><span>Ulanmoqda…</span></div></section>'+
+
+/* 2. METODIKA */
+'<section class="qx-sec qx-reveal" id="qx-method"><span class="qx-eyebrow">Matematika o‘qitish metodikasi</span>'+
+ '<h2 class="qx-h2">Dars <span>dinamikasi</span>: 45 daqiqalik tsikl</h2>'+
+ '<p class="qx-lead">Muammoli o‘qitish, vizualizatsiya va formativ baholashga asoslangan dars modeli. Har bosqich platformaning mos vositasi bilan bog‘langan.</p>'+
+ '<div class="qx-method"><div class="qx-card qx-phases"><div class="qx-phasebar" id="qxPhaseBar"></div><div class="qx-phasebody" id="qxPhaseBody"></div>'+
+  '<div class="qx-ctrl"><button class="qx-btn" id="qxPlay" type="button">▶ Avtomatik</button><button class="qx-btn ghost" id="qxNext" type="button">Keyingi bosqich →</button></div></div>'+
+  '<div class="qx-card qx-bloom" id="qxBloom"><h3>Bloom taksonomiyasi</h3></div></div>'+
+ '<div class="qx-principles">'+
+  '<div class="qx-card qx-pr"><span class="n">01</span><b>Konstruktivizm</b><p>Talaba bilimni parametrlarni o‘zgartirib, kuzatish va xulosa chiqarish orqali o‘zi quradi.</p></div>'+
+  '<div class="qx-card qx-pr"><span class="n">02</span><b>Vizualizatsiya</b><p>Formula va grafik, jadval va kod bir ekranda: mavhum tushuncha ko‘rinadigan bo‘ladi.</p></div>'+
+  '<div class="qx-card qx-pr"><span class="n">03</span><b>Formativ baholash</b><p>Tezkor savollar darsning o‘rtasida bilimdagi bo‘shliqni darhol ko‘rsatadi.</p></div>'+
+  '<div class="qx-card qx-pr"><span class="n">04</span><b>Tabaqalashtirish</b><p>Har bir talaba o‘z sur’ati bilan ma’ruza, amaliy modul va test bosqichlaridan o‘tadi.</p></div>'+
+ '</div></section>'+
+
+/* 3. LABORATORIYA */
+'<section class="qx-sec qx-reveal" id="qx-lab"><span class="qx-eyebrow">Interaktiv laboratoriya</span>'+
+ '<h2 class="qx-h2">Funksiya <span>laboratoriyasi</span></h2>'+
+ '<p class="qx-lead">Funksiyani kiriting, parametrlarni suring: grafik, hosila, urinma, ildizlar va integral darhol hisoblanadi. Pastda xuddi shu masalaning MATLAB, MathCAD va Maple’dagi kodi hosil bo‘ladi.</p>'+
+ '<div class="qx-lab"><div class="qx-card qx-plot"><canvas id="qxCv" width="960" height="600" aria-label="Funksiya grafigi"></canvas><div class="qx-readout" id="qxRead">x = 0, f(x) = 0</div></div>'+
+ '<div class="qx-card qx-panel">'+
+  '<div class="qx-field"><label for="qxFn">f(x) =</label><input type="text" id="qxFn" value="a*x^2 + b*x + c" spellcheck="false" autocomplete="off"><div class="qx-err" id="qxErr"></div></div>'+
+  '<div class="qx-presets" id="qxPre"></div>'+
+  '<div class="qx-sliders" id="qxSl"></div></div></div>'+
+ '<div class="qx-metrics" id="qxMet"></div>'+
+ '<div class="qx-card qx-code"><div class="qx-tabs" id="qxTabs"></div><div class="qx-codebody"><button class="qx-copy" id="qxCopy" type="button">NUSXA</button><pre id="qxPre2"></pre></div></div>'+
+'</section>'+
+
+/* 4. PAKETLAR */
+'<section class="qx-sec qx-reveal" id="qx-pk"><span class="qx-eyebrow">Amaliy dasturlar paketi</span>'+
+ '<h2 class="qx-h2">Uch kuchli <span>muhit</span>, bitta platforma</h2>'+
+ '<p class="qx-lead">Kartani bosing: tegishli paketning amaliy mashg‘ulotlari ochiladi.</p>'+
+ '<div class="qx-pk" id="qxPk"></div>'+
+ '<div class="qx-card qx-table"><table><thead><tr><th>Mezon</th><th>MATLAB</th><th>MATHCAD</th><th>MAPLE</th></tr></thead><tbody>'+
+  '<tr><td>Hisoblash turi</td><td>Sonli, matritsa</td><td>Sonli va simvolli</td><td>Simvolli (analitik)</td></tr>'+
+  '<tr><td>Eng kuchli tomoni</td><td>Signal, optimallashtirish, modellash</td><td>Hujjat ko‘rinishidagi hisob</td><td>Analitik yechim, tadqiqot</td></tr>'+
+  '<tr><td>Grafika</td><td>2D/3D, animatsiya</td><td>Tezkor 2D/3D</td><td>Interaktiv, animatsiya</td></tr>'+
+  '<tr><td>Dasturlash</td><td>M-til, funksiyalar</td><td>Dasturlash paneli</td><td>Protseduralar, paketlar</td></tr>'+
+  '<tr><td>Darsda qo‘llash</td><td>Muhandislik masalalari</td><td>Matematik tushunchalar</td><td>Tenglama va ifodalar</td></tr>'+
+ '</tbody></table></div></section>'+
+
+/* 5. YO'L XARITASI */
+'<section class="qx-sec qx-reveal" id="qx-road"><span class="qx-eyebrow">Shaxsiy o‘rganish yo‘li</span>'+
+ '<h2 class="qx-h2">Ma’ruzalar <span>yo‘l xaritasi</span></h2>'+
+ '<div class="qx-card qx-road"><div class="qx-roadtop"><div class="qx-ring"><svg viewBox="0 0 80 80"><defs><linearGradient id="qxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#00c9a7"/></linearGradient></defs><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="qxRing" cx="40" cy="40" r="34"/></svg><b id="qxPct">0%</b></div>'+
+  '<p>Ma’ruzani oching, u o‘qilgan deb belgilanadi. Jarayon shu qurilmada saqlanadi. „Tozalash“ tugmasi jarayonni qayta boshlaydi.</p><button class="qx-btn ghost" id="qxReset" type="button">Tozalash</button></div>'+
+  '<div class="qx-groups" id="qxGroups"></div></div></section>'+
+
+/* 6. DIAGNOSTIKA */
+'<section class="qx-sec qx-reveal" id="qx-quiz"><span class="qx-eyebrow">Formativ baholash</span>'+
+ '<h2 class="qx-h2">Tezkor <span>diagnostika</span></h2>'+
+ '<div class="qx-card qx-quiz"><div><div class="qx-qn" id="qxQn"></div><div class="qx-q" id="qxQ"></div><div class="qx-opts" id="qxO"></div><div class="qx-why" id="qxW" aria-live="polite"></div><div class="qx-ctrl"><button class="qx-btn" id="qxQNext" type="button" style="display:none">Keyingi →</button></div></div>'+
+ '<div class="qx-score"><b id="qxSc">0/0</b><span>To‘g‘ri javoblar</span></div></div></section>'+
+
+'<footer class="qx-foot"><div><b>QUANTYX AI</b> · Amaliy dasturlar paketi o‘quv platformasi</div><div>Jizzax davlat pedagogika universiteti · Aniq fanlar oliy maktabi</div></footer>';
+
+stage.appendChild(wrap);
+
+/* nav havolalari (yuqori panel) */
+var mfl=$('.mf-links');
+function smooth(id){var t=document.getElementById(id); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+[].forEach.call(wrap.querySelectorAll('.qx-subnav a'),function(a){a.addEventListener('click',function(e){e.preventDefault(); smooth(a.getAttribute('href').slice(1));});});
+if(mfl){[['Statistika','qx-stats'],['Metodika','qx-method'],['Laboratoriya','qx-lab']].forEach(function(p){var b=el('button','mf-link',p[0]); b.type='button'; b.addEventListener('click',function(){smooth(p[1]);}); mfl.appendChild(b);});}
+
+/* kirish animatsiyasi */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in','qx-in'); countUp(e.target); io.unobserve(e.target);}});},{root:stage,threshold:.12}):null;
+[].forEach.call(wrap.querySelectorAll('.qx-reveal'),function(s){ if(io) io.observe(s); else s.classList.add('in','qx-in'); });
+/* subnav faol holati */
+var secs=[].slice.call(wrap.querySelectorAll('.qx-sec')),links=[].slice.call(wrap.querySelectorAll('.qx-subnav a'));
+stage.addEventListener('scroll',function(){var y=stage.scrollTop+140,cur=-1; secs.forEach(function(s,i){if(s.offsetTop+wrap.offsetTop<=y) cur=i;}); links.forEach(function(l,i){l.classList.toggle('on',i===cur);});},{passive:true});
+
+function countUp(root){
+  [].forEach.call(root.querySelectorAll('[data-n]'),function(b){
+    var to=+b.getAttribute('data-n'),t0=null; if(reduce||!to){b.textContent=to; return;}
+    (function f(ts){t0=t0||ts; var p=Math.min((ts-t0)/1200,1); b.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f);})(performance.now());
+  });
+}
+function animTo(b,to){
+  b.setAttribute('data-live',to);
+  if(reduce){b.textContent=to; return;}
+  var t0=null; (function f(ts){t0=t0||ts; var p=Math.min((ts-t0)/1200,1); b.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f);})(performance.now());
+}
+
+/* ---------- JONLI STATISTIKA (Supabase) ---------- */
+(function(){
+  var URL_="https://kxqmeykqqzitrrdzoptc.supabase.co",KEY="sb_publishable_nnLMxLQ5lpQcHUKVNOIj1g__iXFh8Tz";
+  var live=$('#qxLive'),U=$('[data-s="users"]'),US=$('[data-s="users-sub"]'),T=$('[data-s="tests"]'),AS=$('[data-s="att-sub"]');
+  var sb=null; try{ if(window.supabase) sb=window.supabase.createClient(URL_,KEY); }catch(e){}
+  function fail(){U.textContent='—';T.textContent='—'; US.textContent='Ma’lumotni olib bo‘lmadi'; AS.textContent='Aloqa mavjud emas'; live.classList.remove('ok'); live.lastChild.textContent='Server bilan aloqa yo‘q';}
+  function ok(u,t,a,act,blk){
+    animTo(U,u); US.textContent=(act!=null?'Faol: '+act+' · Bloklangan: '+blk:'Ro‘yxatdan o‘tgan'); animTo(T,t); AS.textContent=(a!=null?'Topshirilgan urinishlar: '+a:'Faol test topshiriqlari');
+    live.classList.add('ok'); live.lastChild.textContent='Jonli · yangilandi '+new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
+  }
+  async function cnt(q){var r=await q; if(r.error) throw r.error; return r.count||0;}
+  async function load(){
+    if(!sb) return fail();
+    try{
+      var r=await sb.rpc('public_stats');
+      if(!r.error&&r.data){var d=typeof r.data==='string'?JSON.parse(r.data):r.data; return ok(d.users||0,d.tests||0,d.attempts==null?null:d.attempts);}
+    }catch(e){}
+    try{
+      var u=await cnt(sb.from('profiles').select('id',{count:'exact',head:true}).neq('role','admin'));
+      var b=0; try{b=await cnt(sb.from('profiles').select('id',{count:'exact',head:true}).neq('role','admin').eq('is_active',false));}catch(e){}
+      var t=0,a=null; try{t=await cnt(sb.from('tests').select('id',{count:'exact',head:true}));}catch(e){}
+      try{a=await cnt(sb.from('attempts').select('id',{count:'exact',head:true}));}catch(e){}
+      ok(u,t,a,Math.max(u-b,0),b);
+    }catch(e){fail();}
+  }
+  load(); setInterval(function(){ if(!document.hidden&&stage.style.visibility!=='hidden') load(); },60000);
+})();
+
+/* ---------- METODIKA: dars bosqichlari ---------- */
+var PH=[
+ {n:'Qiziqtirish',m:5,t:'Muammoli vaziyat yaratadi: „Nima uchun parabola shoxlari yuqoriga yoki pastga qaraydi?“',s:'Taxmin qiladi, o‘z fikrini guruhda aytadi.',tool:'Funksiya laboratoriyasi'},
+ {n:'Kashf etish',m:12,t:'Yo‘naltiruvchi savollar beradi, hamma javobni aytib qo‘ymaydi.',s:'Parametrlarni o‘zgartirib, qonuniyatni o‘zi topadi va qoidani shakllantiradi.',tool:'MATHCAD · grafik'},
+ {n:'Modellash',m:15,t:'Juftliklarga vazifa beradi, kodni tahlil qilishda maslahatchi bo‘ladi.',s:'Masalani MATLAB yoki Maple’da yechadi, natijani nazariya bilan solishtiradi.',tool:'MATLAB · MAPLE'},
+ {n:'Mustahkamlash',m:8,t:'Mini test o‘tkazadi, xatolarni birgalikda tahlil qiladi.',s:'Tezkor savollarga javob beradi, xatosini tushuntiradi.',tool:'Tezkor diagnostika'},
+ {n:'Refleksiya',m:5,t:'Natijani baholaydi va keyingi qadamni belgilaydi.',s:'O‘rganganini jamlaydi, imtihon testiga tayyorlanadi.',tool:'Imtihon moduli'}
+];
+var phi=0,timer=null,prog=0,bar=$('#qxPhaseBar'),body=$('#qxPhaseBody'),total=PH.reduce(function(a,p){return a+p.m;},0);
+PH.forEach(function(p,i){var b=el('button',null,'<i></i><span>'+(i+1)+'. '+p.n+'</span>'); b.type='button'; b.style.setProperty('--w',p.m); b.addEventListener('click',function(){stopAuto(); setPhase(i);}); bar.appendChild(b);});
+function setPhase(i){
+  phi=i; prog=0; var p=PH[i];
+  [].forEach.call(bar.children,function(b,j){b.classList.toggle('on',j===i); b.firstChild.style.setProperty('--p',j<i?1:0);});
+  body.innerHTML='<div class="qx-phasehead"><h3>'+(i+1)+'. '+esc(p.n)+'</h3><span class="qx-time">'+p.m+' daq · jami '+total+'</span></div>'+
+   '<div class="qx-role"><h4>O‘qituvchi</h4><p>'+esc(p.t)+'</p></div><div class="qx-role s"><h4>Talaba</h4><p>'+esc(p.s)+'</p></div>'+
+   '<div class="qx-tool">Platforma vositasi: <em>'+esc(p.tool)+'</em></div>';
+}
+function tick(){
+  prog+=.02; bar.children[phi].firstChild.style.setProperty('--p',Math.min(prog,1));
+  if(prog>=1){ if(phi<PH.length-1) setPhase(phi+1); else {stopAuto(); setPhase(0);} }
+}
+function stopAuto(){ if(timer){clearInterval(timer); timer=null;} $('#qxPlay').textContent='▶ Avtomatik'; }
+$('#qxPlay').addEventListener('click',function(){ if(timer) return stopAuto(); this.textContent='❚❚ To‘xtatish'; timer=setInterval(tick,reduce?60:200); });
+$('#qxNext').addEventListener('click',function(){ stopAuto(); setPhase((phi+1)%PH.length); });
+setPhase(0);
+
+var BL=[
+ ['Eslash','#60a5fa','Ma’ruzalar','Ta’rif va formulalarni ma’ruza PDF’laridan eslab qolish.',48],
+ ['Tushunish','#34d399','Grafik','Funksiyaning o‘zgarishini grafikda ko‘rib, ma’nosini tushuntirish.',58],
+ ['Qo‘llash','#fbbf24','MATHCAD','Tayyor formulani yangi masalada qo‘llash.',68],
+ ['Tahlil','#fb923c','MATLAB','Natijalarni solishtirish, qonuniyatni topish.',78],
+ ['Baholash','#f472b6','Test','Yechimni mezonlar bo‘yicha baholash, xatoni topish.',88],
+ ['Yaratish','#a78bfa','MAPLE','O‘z modelini va dasturini yaratish.',100]
+];
+var bl=$('#qxBloom'),bn=el('p','qx-bloomnote'); 
+BL.forEach(function(b,i){var x=el('button',null,esc(b[0])+'<small>'+esc(b[2])+'</small>'); x.type='button'; x.style.setProperty('--k',b[1]); x.style.setProperty('--w',b[4]+'%'); x.addEventListener('mouseenter',function(){sel(i);}); x.addEventListener('focus',function(){sel(i);}); x.addEventListener('click',function(){sel(i);}); bl.appendChild(x);});
+bl.appendChild(bn);
+function sel(i){[].forEach.call(bl.querySelectorAll('button'),function(b,j){b.classList.toggle('on',j===i);}); bn.textContent=BL[i][3];}
+sel(2);
+
+/* ---------- LABORATORIYA ---------- */
+var cv=$('#qxCv'),ctx=cv.getContext('2d'),fnIn=$('#qxFn'),err=$('#qxErr'),rd=$('#qxRead');
+var P={a:1,b:0,c:-2,x0:1,p:-1,q:2};
+var SL=[['a','a',-5,5,.1],['b','b',-5,5,.1],['c','c',-5,5,.1],['x0','x₀ (urinma)',-6,6,.1],['p','p (integral)',-6,6,.1],['q','q (integral)',-6,6,.1]];
+var slb=$('#qxSl');
+SL.forEach(function(s){
+  var d=el('div','qx-field','<label for="qxs_'+s[0]+'">'+s[1]+'<output id="qxo_'+s[0]+'">'+P[s[0]]+'</output></label><input id="qxs_'+s[0]+'" type="range" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+P[s[0]]+'">');
+  slb.appendChild(d);
+  d.querySelector('input').addEventListener('input',function(){P[s[0]]=+this.value; $('#qxo_'+s[0]).textContent=(+this.value).toFixed(1); draw();});
+});
+var PRE=[['ax²+bx+c','a*x^2 + b*x + c'],['sin(ax)','sin(a*x)'],['eˣ','exp(a*x)/3'],['x³−3x','x^3 - 3*x'],['√x','sqrt(abs(x))'],['ln|x|','ln(abs(x))'],['1/x','1/x']];
+PRE.forEach(function(p){var b=el('button',null,esc(p[0])); b.type='button'; b.addEventListener('click',function(){fnIn.value=p[1]; draw();}); $('#qxPre').appendChild(b);});
+
+var ALLOW={x:1,a:1,b:1,c:1,pi:1,e:1,sin:1,cos:1,tan:1,exp:1,log:1,ln:1,sqrt:1,abs:1,asin:1,acos:1,atan:1,sinh:1,cosh:1,tanh:1};
+var compiled=null,srcOK='';
+function compile(src){
+  var s=src.trim(); if(!s) throw new Error('Funksiyani kiriting');
+  if(!/^[0-9a-zA-Z_+\-*\/^().,\s]*$/.test(s)) throw new Error('Ruxsat etilmagan belgi');
+  (s.match(/[a-zA-Z_]+/g)||[]).forEach(function(w){ if(!ALLOW[w]) throw new Error('Noma’lum nom: '+w); });
+  var js=s.replace(/\^/g,'**').replace(/\bln\b/g,'log').replace(/\bpi\b/g,'PI').replace(/\be\b/g,'E');
+  js=js.replace(/\b(sin|cos|tan|exp|log|sqrt|abs|asin|acos|atan|sinh|cosh|tanh)\b/g,'M.$1');
+  var f=new Function('x','a','b','c','M','PI','E','return ('+js+');');
+  var test=f(1,1,1,1,Math,Math.PI,Math.E); if(typeof test!=='number') throw new Error('Ifoda xato');
+  return function(x){return f(x,P.a,P.b,P.c,Math,Math.PI,Math.E);};
+}
+function fmt(v){ if(!isFinite(v)) return '—'; var a=Math.abs(v); return (a>=1e4||(a<1e-3&&a>0))?v.toExponential(2):(+v.toFixed(3)).toString(); }
+var view={x0:-8,x1:8,y0:-6,y1:6},mouseX=null;
+function sx(x,W){return (x-view.x0)/(view.x1-view.x0)*W;}
+function sy(y,H){return H-(y-view.y0)/(view.y1-view.y0)*H;}
+function deriv(f,x){var h=1e-5; return (f(x+h)-f(x-h))/(2*h);}
+function simpson(f,a,b){var n=400,h=(b-a)/n,s=f(a)+f(b); for(var i=1;i<n;i++) s+=f(a+i*h)*(i%2?4:2); return s*h/3;}
+function roots(f){
+  var r=[],n=800,dx=(view.x1-view.x0)/n,px=view.x0,py=f(px);
+  for(var i=1;i<=n;i++){var x=view.x0+i*dx,y=f(x);
+    if(isFinite(py)&&isFinite(y)&&py*y<0&&Math.abs(py-y)<50){var lo=px,hi=x; for(var k=0;k<50;k++){var m=(lo+hi)/2; if(f(lo)*f(m)<=0) hi=m; else lo=m;} var z=(lo+hi)/2; if(Math.abs(f(z))<1e-3) r.push(z);}
+    else if(y===0) r.push(x);
+    px=x;py=y;}
+  return r.slice(0,6);
+}
+function draw(){
+  var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+  try{ compiled=compile(fnIn.value); srcOK=fnIn.value; err.textContent=''; fnIn.classList.remove('bad'); }catch(e){ err.textContent=e.message; fnIn.classList.add('bad'); if(!compiled) return; }
+  var f=compiled;
+  /* to'r */
+  ctx.font='20px "Cambria Math",serif'; ctx.fillStyle='rgba(150,175,215,.7)'; ctx.textAlign='center';
+  for(var gx=Math.ceil(view.x0);gx<=view.x1;gx++){var X=sx(gx,W); ctx.strokeStyle=gx===0?'rgba(190,210,245,.55)':'rgba(120,160,220,.12)'; ctx.lineWidth=gx===0?2:1; ctx.beginPath(); ctx.moveTo(X,0); ctx.lineTo(X,H); ctx.stroke(); if(gx&&gx%2===0) ctx.fillText(gx,X,sy(0,H)+22);}
+  ctx.textAlign='right';
+  for(var gy=Math.ceil(view.y0);gy<=view.y1;gy++){var Y=sy(gy,H); ctx.strokeStyle=gy===0?'rgba(190,210,245,.55)':'rgba(120,160,220,.12)'; ctx.lineWidth=gy===0?2:1; ctx.beginPath(); ctx.moveTo(0,Y); ctx.lineTo(W,Y); ctx.stroke(); if(gy&&gy%2===0) ctx.fillText(gy,sx(0,W)-8,Y+7);}
+  /* integral */
+  var lo=Math.min(P.p,P.q),hi=Math.max(P.p,P.q);
+  ctx.beginPath(); var started=false;
+  for(var px=0;px<=W;px+=2){var xx=view.x0+px/W*(view.x1-view.x0); if(xx<lo||xx>hi) continue; var yy=f(xx); if(!isFinite(yy)) continue; var Y2=sy(Math.max(Math.min(yy,1e3),-1e3),H); if(!started){ctx.moveTo(px,sy(0,H)); started=true;} ctx.lineTo(px,Y2);}
+  if(started){ctx.lineTo(sx(hi,W),sy(0,H)); ctx.closePath(); ctx.fillStyle='rgba(0,201,167,.22)'; ctx.fill();}
+  /* grafik */
+  ctx.lineWidth=3.5; ctx.strokeStyle='#5eb2ff'; ctx.shadowColor='rgba(59,130,246,.8)'; ctx.shadowBlur=14; ctx.beginPath(); var pen=false,py0=null;
+  for(var i=0;i<=W;i++){var x=view.x0+i/W*(view.x1-view.x0),y=f(x),Y3=sy(y,H);
+    if(!isFinite(y)||Math.abs(y)>1e3||(py0!==null&&Math.abs(Y3-py0)>H*.9)){pen=false; py0=isFinite(y)?Y3:null; continue;}
+    if(!pen){ctx.moveTo(i,Y3); pen=true;} else ctx.lineTo(i,Y3); py0=Y3;}
+  ctx.stroke(); ctx.shadowBlur=0;
+  /* urinma */
+  var y0=f(P.x0),k=deriv(f,P.x0);
+  if(isFinite(y0)&&isFinite(k)){
+    ctx.strokeStyle='#f2b84b'; ctx.lineWidth=2.5; ctx.setLineDash([10,7]); ctx.beginPath(); ctx.moveTo(0,sy(y0+k*(view.x0-P.x0),H)); ctx.lineTo(W,sy(y0+k*(view.x1-P.x0),H)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#f2b84b'; ctx.beginPath(); ctx.arc(sx(P.x0,W),sy(y0,H),8,0,6.283); ctx.fill();
+  }
+  /* ildizlar */
+  var rs=roots(f); ctx.fillStyle='#f472b6'; rs.forEach(function(z){ctx.beginPath(); ctx.arc(sx(z,W),sy(0,H),7,0,6.283); ctx.fill();});
+  /* kursor */
+  if(mouseX!==null){var mx=view.x0+mouseX/W*(view.x1-view.x0),my=f(mx); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(mouseX,0); ctx.lineTo(mouseX,H); ctx.stroke(); if(isFinite(my)){ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(mouseX,sy(my,H),6,0,6.283); ctx.fill(); rd.textContent='x = '+fmt(mx)+',  f(x) = '+fmt(my);} }
+  else rd.textContent='Grafik ustida sichqonchani yuriting';
+  /* ko'rsatkichlar */
+  var I=simpson(f,lo,hi);
+  $('#qxMet').innerHTML=
+   '<div class="qx-card qx-metric"><span>f(x₀)</span><b>'+fmt(y0)+'</b></div>'+
+   '<div class="qx-card qx-metric"><span>f′(x₀) · urinma qiyaligi</span><b>'+fmt(k)+'</b></div>'+
+   '<div class="qx-card qx-metric"><span>Ildizlar</span><b>'+(rs.length?rs.map(fmt).join(',  '):'ko‘rinish oralig‘ida yo‘q')+'</b></div>'+
+   '<div class="qx-card qx-metric"><span>∫ f(x)dx, [p,q]</span><b>'+fmt(I)+'</b></div>'+
+   '<div class="qx-card qx-metric"><span>Urinma tenglamasi</span><b>y = '+fmt(k)+'·(x − '+fmt(P.x0)+') + '+fmt(y0)+'</b></div>'+
+   '<div class="qx-card qx-metric"><span>Ko‘rinish oralig‘i</span><b>x ∈ [−8; 8]</b></div>';
+  codeGen();
+}
+function pt(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e; return (t.clientX-r.left)/r.width*cv.width;}
+cv.addEventListener('pointermove',function(e){mouseX=pt(e); draw();});
+cv.addEventListener('pointerleave',function(){mouseX=null; draw();});
+fnIn.addEventListener('input',draw);
+
+/* kod generatori */
+var CODE={MATLAB:'#3b82f6',MATHCAD:'#00c9a7',MAPLE:'#f2b84b'},curTab='MATLAB',tabs=$('#qxTabs');
+Object.keys(CODE).forEach(function(k){var b=el('button',null,k); b.type='button'; b.style.setProperty('--c',CODE[k]); b.addEventListener('click',function(){curTab=k; codeGen();}); tabs.appendChild(b);});
+function codeGen(){
+  var s=fnIn.value.trim(),ml=s.replace(/\^/g,'.^').replace(/(^|[^.])\*/g,'$1.*').replace(/(^|[^.])\//g,'$1./').replace(/\bln\b/g,'log').replace(/\bpi\b/g,'pi').replace(/\be\b(?!\w)/g,'exp(1)');
+  var mp=s.replace(/\blog\b/g,'ln').replace(/\bpi\b/g,'Pi').replace(/\be\b(?!\w)/g,'exp(1)').replace(/\babs\b/g,'abs');
+  var mc=s.replace(/\bln\b/g,'ln').replace(/\blog\b/g,'ln').replace(/\bpi\b/g,'π');
+  var lo=Math.min(P.p,P.q),hi=Math.max(P.p,P.q),n=function(v){return (+v).toFixed(1);},out;
+  if(curTab==='MATLAB'){
+    out='a = '+n(P.a)+'; b = '+n(P.b)+'; c = '+n(P.c)+';\nf = @(x) '+ml+';\n\nx = linspace(-8, 8, 800);\nplot(x, f(x), \'LineWidth\', 2); grid on; hold on\n\nx0 = '+n(P.x0)+';\nk  = (f(x0+1e-6) - f(x0-1e-6)) / 2e-6;   % hosila\nplot(x, f(x0) + k*(x-x0), \'--\')            % urinma\n\nI = integral(f, '+n(lo)+', '+n(hi)+');      % aniq integral\nz = fzero(f, 0);                  % ildiz';
+  } else if(curTab==='MATHCAD'){
+    out='a := '+n(P.a)+'   b := '+n(P.b)+'   c := '+n(P.c)+'\nf(x) := '+mc+'\n\nx := -8, -7.9 .. 8        (grafik: f(x) ga nisbatan x)\n\nx₀ := '+n(P.x0)+'\nk := d/dx f(x) | x = x₀    (hosila)\ny(x) := f(x₀) + k·(x − x₀)  (urinma)\n\nI := ∫ from '+n(lo)+' to '+n(hi)+' of f(x) dx\nroot(f(x), x, -8, 8)       (ildiz)';
+  } else {
+    out='a := '+n(P.a)+': b := '+n(P.b)+': c := '+n(P.c)+':\nf := x -> '+mp+';\n\nplot(f(x), x = -8..8, thickness = 2);\n\nx0 := '+n(P.x0)+':\nk  := eval(diff(f(x), x), x = x0);      # hosila\nT  := f(x0) + k*(x - x0);                  # urinma\n\nI  := int(f(x), x = '+n(lo)+'..'+n(hi)+');     # aniq integral\nfsolve(f(x) = 0, x);                       # ildiz';
+  }
+  $('#qxPre2').textContent=out;
+  [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.textContent===curTab);});
+}
+$('#qxCopy').addEventListener('click',function(){var t=$('#qxPre2').textContent,b=this; function done(){b.textContent='NUSXALANDI'; setTimeout(function(){b.textContent='NUSXA';},1400);} if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done); else done();});
+draw();
+
+/* ---------- PAKETLAR ---------- */
+var PK=[
+ ['MATLAB','#3b82f6','Sonli hisoblash, matritsalar, signal va tasvirlarni qayta ishlash hamda modellash muhiti.',[['Hisoblash',95],['Vizualizatsiya',90],['Dasturlash',92],['Soddalik',62]]],
+ ['MATHCAD','#00c9a7','Formulalar odatdagi matematik yozuvda yoziladigan, hisob-kitob hujjat ko‘rinishidagi muhit.',[['Hisoblash',80],['Vizualizatsiya',78],['Dasturlash',60],['Soddalik',92]]],
+ ['MAPLE','#f2b84b','Analitik (simvolli) yechim, tenglamalar, hosila va integrallarni ifoda ko‘rinishida topish tizimi.',[['Hisoblash',92],['Vizualizatsiya',82],['Dasturlash',84],['Soddalik',70]]]
+];
+var pkc=$('#qxPk');
+PK.forEach(function(p){
+  var b=el('button','qx-card qx-pkc'); b.type='button'; b.style.setProperty('--c',p[1]);
+  b.innerHTML='<h3>'+p[0]+'</h3><p>'+esc(p[2])+'</p>'+p[3].map(function(r){return '<div class="qx-bar" style="--v:'+r[1]+'%"><span>'+r[0]+'</span><i></i><span>'+r[1]+'</span></div>';}).join('')+'<span class="qx-go">AMALIY MASHG‘ULOTNI OCHISH →</span>';
+  b.addEventListener('click',function(){
+    var nb=document.querySelector('[data-section="Amaliy mashg‘ulot"]'); if(nb) nb.click();
+    setTimeout(function(){var m=document.querySelector('.module-card[data-module="'+p[0]+'"]'); if(m) m.click();},60);
+  });
+  pkc.appendChild(b);
+});
+
+/* ---------- YO'L XARITASI ---------- */
+var GR=[['Kirish','#a78bfa',0,4],['MathCad','#00c9a7',4,9],['MatLab','#3b82f6',9,15],['Maple','#f2b84b',15,nLec]];
+var seen={}; try{seen=JSON.parse(store.get('qx-seen')||'{}')||{};}catch(e){seen={};}
+var gb=$('#qxGroups');
+function ring(){var d=Object.keys(seen).length,p=nLec?Math.round(d/nLec*100):0; $('#qxPct').textContent=p+'%'; $('#qxRing').style.strokeDashoffset=213.6*(1-p/100);}
+GR.forEach(function(g){
+  var box=el('div','qx-grp'); box.style.setProperty('--c',g[1]); box.innerHTML='<h4>'+g[0]+' · '+(g[3]-g[2])+' ta</h4>';
+  for(var i=g[2];i<g[3];i++){(function(i){
+    var b=el('button','qx-lec'+(seen[i]?' done':''),'<i>'+(i+1)+'</i><span>'+esc(LEC[i]||('Ma’ruza '+(i+1)))+'</span>'); b.type='button';
+    b.addEventListener('click',function(){seen[i]=1; store.set('qx-seen',JSON.stringify(seen)); b.classList.add('done'); ring(); try{openLecture(i);}catch(e){}});
+    box.appendChild(b);})(i);}
+  gb.appendChild(box);
+});
+$('#qxReset').addEventListener('click',function(){seen={}; store.set('qx-seen','{}'); [].forEach.call(gb.querySelectorAll('.done'),function(b){b.classList.remove('done');}); ring();});
+setTimeout(ring,300);
+
+/* ---------- DIAGNOSTIKA ---------- */
+var QZ=[
+ ['f(x) = x² funksiyaning x = 3 nuqtadagi hosilasi nimaga teng?',['3','6','9','2'],1,'(x²)′ = 2x, demak x = 3 da 2·3 = 6.'],
+ ['MATLAB’da vektor elementlarini elementma-element ko‘paytirish qaysi belgi bilan bajariladi?',['*','.*','^','./'],1,'Nuqtali amal (.*) massivlar ustida elementma-element ishlaydi.'],
+ ['x² − 5x + 6 = 0 tenglamaning ildizlari qaysi?',['1 va 6','−2 va −3','2 va 3','5 va 6'],2,'(x − 2)(x − 3) = 0, ya’ni x = 2 yoki x = 3.'],
+ ['Qaysi paket asosan analitik (simvolli) yechimlarga mo‘ljallangan?',['MAPLE','Excel','Paint','Word'],0,'Maple ifodalarni simvol ko‘rinishida qayta ishlaydi: diff, int, solve.'],
+ ['∫₀² x dx integral qiymati nimaga teng?',['1','2','4','0'],1,'x²/2 ning 0 dan 2 gacha qiymati: 4/2 = 2.']
+];
+var qi=0,ok=0,ans=false;
+function showQ(){
+  var q=QZ[qi]; ans=false; $('#qxQn').textContent='SAVOL '+(qi+1)+' / '+QZ.length; $('#qxQ').textContent=q[0]; $('#qxW').textContent=''; $('#qxQNext').style.display='none';
+  var o=$('#qxO'); o.innerHTML='';
+  q[1].forEach(function(t,i){var b=el('button','qx-opt',esc(t)); b.type='button'; b.addEventListener('click',function(){
+    if(ans) return; ans=true; if(i===q[2]){ok++; b.classList.add('ok');} else {b.classList.add('no'); o.children[q[2]].classList.add('ok');}
+    [].forEach.call(o.children,function(c){c.disabled=true;}); $('#qxW').textContent=(i===q[2]?'To‘g‘ri. ':'Noto‘g‘ri. ')+q[3]; $('#qxSc').textContent=ok+'/'+(qi+1);
+    var nb=$('#qxQNext'); nb.style.display=''; nb.textContent=qi<QZ.length-1?'Keyingi →':'Qaytadan boshlash';
+  }); o.appendChild(b);});
+}
+$('#qxQNext').addEventListener('click',function(){ if(qi<QZ.length-1) qi++; else {qi=0; ok=0; $('#qxSc').textContent='0/0';} showQ(); });
+showQ();
+})();
+</script>
+
 </body>
 </html>
